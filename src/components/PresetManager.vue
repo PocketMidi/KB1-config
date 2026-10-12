@@ -90,8 +90,9 @@
       </div>
     </div>
 
-    <!-- Slot Edit Dialog -->
-    <div v-if="showSlotDialog" class="modal-overlay" @click.self.stop="showSlotDialog = false">
+    <Teleport to="body">
+      <!-- Slot Edit Dialog -->
+      <div v-if="showSlotDialog" class="modal-overlay" @click.self.stop="showSlotDialog = false">
       <div class="modal-dialog">
         <div class="modal-header">
           <h3>{{ getSlotPreset(editingSlot) ? 'Update Preset' : 'Save Preset' }}</h3>
@@ -174,10 +175,10 @@
           </div>
         </div>
       </div>
-    </div>
+      </div>
 
-    <!-- Cloud Dialog (Export + Import) -->
-    <div v-if="showCloudDialog" class="modal-overlay" @click.self.stop="showCloudDialog = false">
+      <!-- Cloud Dialog (Export + Import) -->
+      <div v-if="showCloudDialog" class="modal-overlay" @click.self.stop="showCloudDialog = false">
       <div class="modal-dialog cloud-dialog" @click.stop>
         <div class="modal-header">
           <h3>{{ exportingSlot !== null && getSlotPreset(exportingSlot) ? 'Share Your Preset' : 'Browse Community Presets' }}</h3>
@@ -248,10 +249,10 @@
           </div>
         </div>
       </div>
-    </div>
+      </div>
 
-    <!-- Help/Info Dialog -->
-    <div v-if="showHelpDialog" class="help-modal-overlay" @click.stop="showHelpDialog = false">
+      <!-- Help/Info Dialog -->
+      <div v-if="showHelpDialog" class="help-modal-overlay" @click.stop="showHelpDialog = false">
       <div class="help-modal" @click.stop>
         <div class="help-modal-header">
           <h3>Preset Manager Guide</h3>
@@ -282,7 +283,8 @@
           <button class="btn-primary" @click="showHelpDialog = false">Got it</button>
         </div>
       </div>
-    </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -2014,10 +2016,10 @@ function downloadJSON(json: string, filename: string) {
 
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
   background: rgba(0, 0, 0, 0.7);
   display: flex;
   align-items: center;
@@ -2035,7 +2037,10 @@ function downloadJSON(json: string, filename: string) {
   border-radius: var(--kb1-radius-lg);
   padding: var(--kb1-spacing-lg);
   max-width: 400px;
+  max-height: calc(100dvh - 2rem);
   width: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
   touch-action: manipulation;
   user-select: none;

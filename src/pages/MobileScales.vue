@@ -244,12 +244,14 @@
         </AccordionSection>
       </div>
 
+      <!-- Collapse All Bar (bottom - shy, only shows when 2+ open) -->
+      <Transition name="collapse-fade">
+        <button v-if="openAccordionCount >= 2" class="collapse-all-bar" @click="closeAllAccordions">
+          COLLAPSE ALL
+        </button>
+      </Transition>
+
       <UserGuideLauncher />
-      
-      <!-- Collapse All Bar (bottom - always visible) -->
-      <button class="collapse-all-bar" @click="closeAllAccordions">
-        COLLAPSE ALL
-      </button>
     </div>
   </div>
 </template>

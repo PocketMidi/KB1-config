@@ -16,7 +16,7 @@
 }
 
 /* ===== Android Color Correction ===== */
-body.android-device {
+body.android-device > #app {
   filter: hue-rotate(-5deg) saturate(1.0);
 }
 
